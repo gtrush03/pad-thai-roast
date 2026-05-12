@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<!--
+  ARCHETYPE: hero-features
+  BEST FOR: SaaS landings, AI startups, product launches, dev tools.
+  REFERENCES: linear.app, vercel.com, stripe.com, resend.com.
+  STRUCTURE: nav · hero (kicker + h1 + sub + 2 CTAs + visual) · trust strip ·
+             3-up feature grid · feature deepdive · social proof · cta band · footer.
+  EVERY {{VAR}} below is substituted by the build-deploy skill from the brief.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Pad Thai Roast — A limited-edition coffee, reverse-engineered from Thailand’s most iconic dish.</title>
+  <meta name="description" content="A limited-edition coffee, reverse-engineered from Thailand’s most iconic dish.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="Pad Thai Roast">
+  <meta property="og:description" content="A limited-edition coffee, reverse-engineered from Thailand’s most iconic dish.">
+  <meta property="og:image" content="assets/macchiato.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/macchiato.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #fff4e3;
+      --bg1: #fffcf7;
+      --bg2: #ffffff;
+      --ink0: #2a1810;
+      --ink1: #4a3930;
+      --ink-mute: #8a7b6f;
+      --line: #dfd3c3;
+      --line-strong: #bfb2a4;
+      --accent: #e85b1a;
+      --accent-soft: #f6b793;
+      --display: 'Fraunces', 'Georgia', serif;
+      --body: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0);
+      color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(15px, 0.5vw + 13px, 17px);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding: max(0px, env(safe-area-inset-top)) max(0px, env(safe-area-inset-right)) max(0px, env(safe-area-inset-bottom)) max(0px, env(safe-area-inset-left));
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; line-height: 1;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-mute);
+      padding: 8px 14px;
+      border: 1px solid var(--accent-soft);
+      border-radius: 999px;
+    }
+    .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg0) 80%, transparent);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    nav a { color: var(--ink1); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--ink0); }
+    nav .brand { font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--ink0); letter-spacing: -0.01em; }
+    nav .links { display: flex; gap: 24px; }
+    @media (max-width: 640px) { nav .links { display: none; } }
+
+    section { padding: clamp(64px, 9vw, 120px) 0; }
+
+    .hero { padding-top: clamp(72px, 11vw, 140px); padding-bottom: clamp(80px, 12vw, 160px); position: relative; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 60%);
+      z-index: 0;
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
+    @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 64px; } }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -0.025em;
+      font-weight: 600;
+      margin-top: 24px;
+      max-width: 16ch;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .sub { color: var(--ink1); margin-top: 24px; font-size: clamp(17px, 1vw + 14px, 21px); line-height: 1.5; max-width: 56ch; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 48px; padding: 0 22px;
+      border-radius: 12px; font-weight: 500; font-size: 15px;
+      text-decoration: none; transition: transform .2s ease, background .2s ease;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg0); }
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, white); transform: translateY(-1px); }
+    .btn-secondary { background: transparent; color: var(--ink0); border: 1px solid var(--line-strong); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-visual {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg1);
+      aspect-ratio: 4/3;
+    }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .trust { padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .trust-row { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; justify-content: space-between; }
+    .trust-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-mute); }
+    .trust-logos { display: flex; flex-wrap: wrap; gap: 28px; opacity: .7; font-family: var(--mono); font-size: 12px; color: var(--ink1); }
+
+    .features-head { display: grid; gap: 16px; max-width: 720px; margin-bottom: 56px; }
+    .features-head h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.1;
+    }
+    .features-head h2 .num {
+      display: inline-block; font-family: var(--mono); font-size: .55em; color: var(--accent);
+      margin-right: 12px; letter-spacing: 0; vertical-align: 0.25em;
+    }
+    .features-head p { color: var(--ink1); }
+
+    .features-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .features-grid { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      padding: 28px; border-radius: 16px; background: var(--bg1);
+      border: 1px solid var(--line); transition: border-color .2s ease, transform .2s ease;
+    }
+    .card:hover { border-color: var(--accent-soft); transform: translateY(-2px); }
+    .card .label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-mute); }
+    .card h3 { font-family: var(--display); font-weight: 600; font-size: 22px; margin-top: 12px; letter-spacing: -0.01em; }
+    .card p { color: var(--ink1); margin-top: 10px; font-size: 15px; }
+    .card .icon { width: 36px; height: 36px; color: var(--accent); margin-bottom: 16px; }
+    .card .icon svg { width: 100%; height: 100%; }
+
+    .deepdive { background: var(--bg1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .deepdive-grid { display: grid; gap: 48px; grid-template-columns: 1fr; align-items: center; }
+    @media (min-width: 880px) { .deepdive-grid { grid-template-columns: 1fr 1fr; gap: 80px; } }
+    .deepdive h2 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -0.02em; }
+    .deepdive p { color: var(--ink1); margin-top: 20px; }
+    .deepdive ul { margin-top: 24px; list-style: none; display: grid; gap: 14px; }
+    .deepdive li { padding-left: 28px; position: relative; color: var(--ink1); }
+    .deepdive li::before { content: ""; position: absolute; left: 0; top: 9px; width: 14px; height: 1px; background: var(--accent); }
+    .deepdive-visual { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1/1; background: var(--bg2); }
+    .deepdive-visual img { width: 100%; height: 100%; object-fit: cover; }
+
+    .quote { text-align: center; max-width: 800px; margin: 0 auto; }
+    .quote blockquote { font-family: var(--display); font-size: clamp(24px, 3.4vw, 36px); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink0); }
+    .quote blockquote em { color: var(--accent); font-style: normal; }
+    .quote cite { display: block; margin-top: 24px; font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
+
+    .cta-band { background: var(--accent); color: var(--bg0); border-radius: 24px; padding: clamp(48px, 8vw, 80px); text-align: center; }
+    .cta-band h2 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.1; }
+    .cta-band p { margin-top: 16px; opacity: .8; }
+    .cta-band .btn { background: var(--bg0); color: var(--ink0); margin-top: 28px; }
+    .cta-band .btn:hover { background: color-mix(in srgb, var(--bg0) 80%, var(--accent)); }
+
+    footer { border-top: 1px solid var(--line); padding: 48px 0; }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+    footer .links a { color: var(--ink1); text-decoration: none; }
+    footer .links a:hover { color: var(--accent); }
+    footer .made { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-up { opacity: 0; transform: translateY(20px); animation: fadeUp .8s ease-out forwards; }
+      .delay-1 { animation-delay: .1s; }
+      .delay-2 { animation-delay: .2s; }
+      .delay-3 { animation-delay: .3s; }
+      @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    /* topic finishing — heritage / sensory / food */
+.composed h2, .features-head h2, .deepdive h2, .cta-band h2 { font-style: italic; font-weight: 400; }
+nav .brand::after { content: " ❋"; color: var(--accent); }
+.hero h1 em { color: var(--accent); font-style: italic; }
+.card .label { color: var(--accent); }
+.card h3 { letter-spacing: -0.005em; }
+.card .icon { color: var(--accent); }
+/* Lime-wedge bullets in the deepdive list */
+.deepdive li::before { background: var(--accent); height: 2px; }
+.deepdive li strong { color: var(--ink0); font-weight: 600; letter-spacing: 0.02em; }
+.quote blockquote { font-style: italic; }
+.quote blockquote em { font-style: normal; font-weight: 600; }
+/* Stripe section */
+#cta .cta-band { background: var(--ink0); color: var(--bg0); position: relative; overflow: hidden; }
+#cta .cta-band::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 50% 60% at 80% 20%, rgba(232,91,26,.45), transparent 60%),
+              radial-gradient(ellipse 40% 50% at 15% 80%, rgba(246,183,147,.25), transparent 60%);
+  pointer-events: none;
+}
+#cta .cta-band > * { position: relative; z-index: 1; }
+#cta .price { font-family: var(--display); font-size: clamp(60px, 10vw, 96px); line-height: 1; margin: 16px 0 4px; font-weight: 600; }
+#cta .price-note { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; opacity: .65; margin-bottom: 32px; }
+#cta .stripe-host { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 16px auto 0; }
+#cta .stripe-fallback {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--accent); color: var(--bg0);
+  min-height: 56px; padding: 0 28px;
+  border-radius: 14px; font-weight: 600; font-size: 16px;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+#cta .stripe-fallback:hover { background: color-mix(in srgb, var(--accent) 85%, white); transform: translateY(-1px); }
+#cta .small { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .6; margin-top: 18px; }
+/* Spec table touches */
+.deepdive ul { font-family: var(--body); }
+/* Hairline section dividers */
+section + section:not(.deepdive):not(.hero):not(.trust) { border-top: 1px solid var(--line); }
+/* Brew guide ribbon */
+.brew {
+  background: var(--bg1);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.brew .features-head h2 { font-style: italic; }
+/* Lime-wedge motif used as accent symbol */
+.lime-mark {
+  display: inline-block; width: 14px; height: 14px; vertical-align: -2px;
+  background: var(--accent); border-radius: 50%;
+  -webkit-mask: radial-gradient(circle at 50% 0%, transparent 0 22%, black 22.5%) ;
+          mask: radial-gradient(circle at 50% 0%, transparent 0 22%, black 22.5%);
+}
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap row">
+    <a href="#" class="brand">Pad Thai Roast</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#deepdive">How it works</a>
+      <a href="#cta">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker fade-up"><span class="dot"></span>LIMITED ROAST · PRE-ORDER</span>
+      <h1 class="fade-up delay-1">pad thai, <em>in a cup</em>.</h1>
+      <p class="sub fade-up delay-2">Tamarind brightness up top. Roasted peanut body in the middle. Palm-sugar finish with a green basil edge. 250g whole-bean, roasted to order, shipped the week after pre-orders close.</p>
+      <div class="ctas fade-up delay-3">
+        <a href="#cta" class="btn btn-primary">Pre-order · $24</a>
+        <a href="#features" class="btn btn-secondary">Tasting notes</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up delay-2">
+      <img src="assets/macchiato.jpg" alt="A small ceramic cup of espresso macchiato, top-down, warm cream backdrop" loading="eager">
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap trust-row">
+    <span class="trust-label">limited run · 250 bags</span>
+    <div class="trust-logos"><span>● Roasted to order</span><span>● Whole bean only</span><span>● Ships world-wide</span><span>● One-time payment</span></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="features-head">
+      <h2><span class="num">01</span>what you'\''ll taste.</h2>
+      <p>Three flavor pulls reverse-engineered from the dish itself. Brightness up front, roasted body in the middle, sweetness on the way out.</p>
+    </div>
+    <div class="features-grid">
+      <article class="card fade-up delay-1">
+  <div class="icon">
+    <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="18" r="14"/><path d="M9 22 Q 18 12 27 22"/><circle cx="13" cy="16" r="1.5" fill="currentColor"/><circle cx="23" cy="16" r="1.5" fill="currentColor"/></svg>
+  </div>
+  <span class="label">01 · brightness</span>
+  <h3>tamarind &amp; lime</h3>
+  <p>The first sip is sharp and citrus-acidic — like a fresh squeeze of lime over a hot wok. Tamarind-leaning brightness, no sourness.</p>
+</article>
+<article class="card fade-up delay-2">
+  <div class="icon">
+    <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="14" cy="18" rx="6" ry="9"/><ellipse cx="22" cy="18" rx="6" ry="9"/></svg>
+  </div>
+  <span class="label">02 · body</span>
+  <h3>roasted peanut</h3>
+  <p>Big toasted nut body in the middle — heavy, oily, comforting. The roast curve was tuned to land here, not in chocolate.</p>
+</article>
+<article class="card fade-up delay-3">
+  <div class="icon">
+    <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 L 22 14 L 30 15 L 24 21 L 26 30 L 18 25 L 10 30 L 12 21 L 6 15 L 14 14 Z"/></svg>
+  </div>
+  <span class="label">03 · finish</span>
+  <h3>palm sugar &amp; basil</h3>
+  <p>A long, sweet, almost caramelized finish — palm sugar with a green basil edge that lingers for a minute after the cup is empty.</p>
+</article>
+    </div>
+  </div>
+</section>
+
+<section id="deepdive" class="deepdive">
+  <div class="wrap deepdive-grid">
+    <div>
+      <span class="kicker"><span class="dot"></span>spec sheet</span>
+      <h2 style="margin-top:20px">small batch. roasted to order.</h2>
+      <p>Beans sourced from a single Doi Chaang highland farm in Chiang Rai. We don’t roast until pre-orders close — your bag is roasted, valve-sealed, and shipped within seven days of the drop. Whole-bean only; grind it the day you brew it.</p>
+      <ul><li><strong>Origin —</strong> Doi Chaang highland, Chiang Rai, Thailand</li>
+<li><strong>Process —</strong> washed, sun-dried, hand-sorted</li>
+<li><strong>Roast level —</strong> medium-dark, dropped at second crack</li>
+<li><strong>Bag —</strong> 250g whole bean, kraft + valve</li>
+<li><strong>Roasted —</strong> to order, the week your bag ships</li>
+<li><strong>Ships —</strong> 4–6 weeks after pre-order closes</li></ul>
+    </div>
+    <div class="deepdive-visual"><img src="assets/beans.jpg" alt="Pile of dark roasted coffee beans, macro" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="brew" class="brew">
+  <div class="wrap">
+    <div class="features-head">
+      <h2><span class="num">02</span>how to pull it.</h2>
+      <p>Three recipes the roaster keeps coming back to. Start with espresso — that’s where the dish lives the loudest.</p>
+    </div>
+    <div class="features-grid">
+      <article class="card">
+        <div class="icon">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="11" width="18" height="14" rx="3"/><path d="M27 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3"/><path d="M13 7v3M18 7v3M23 7v3"/></svg>
+        </div>
+        <span class="label">recipe 01 · espresso</span>
+        <h3>18 in · 36 out · 28s</h3>
+        <p>Pair with oat milk for the closest pad-thai sweetness. Skip sugar — the bean already finishes on palm.</p>
+      </article>
+      <article class="card">
+        <div class="icon">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 8h14l-3 14a4 4 0 0 1-4 3h0a4 4 0 0 1-4-3z"/><path d="M14 13h8"/></svg>
+        </div>
+        <span class="label">recipe 02 · pour-over</span>
+        <h3>1:16 · 94°C · 4-pour</h3>
+        <p>V60 or Origami. Let it cool a minute before drinking — the tamarind only shows up below 70°.</p>
+      </article>
+      <article class="card">
+        <div class="icon">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 8h16l-1 5a4 4 0 0 1-4 3h-6a4 4 0 0 1-4-3z"/><path d="M14 21v6M22 21v6"/><circle cx="18" cy="26" r="1.5" fill="currentColor"/></svg>
+        </div>
+        <span class="label">recipe 03 · cold brew</span>
+        <h3>1:8 · coarse · 16h</h3>
+        <p>Steep cold, strain, serve over ice with a twist of lime peel. The peanut body holds up to dilution.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>this is a <em>tasting-menu roast</em> — built backwards from a noodle dish. brightness, body, sweetness, finish.</blockquote>
+    <cite>— the roaster, on the first cup</cite>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>pre-order the first batch.</h2>
+      <p>250g whole bean · Roasted to order · One-time payment via Stripe</p>
+      <div class="price">$24</div>
+      <div class="price-note">free shipping over $60</div>
+
+      <div class="stripe-host">
+        <!-- ─────────────────────────────────────────────────────────────
+             STRIPE BUY BUTTON — paste your real credentials here.
+             1. Stripe Dashboard → Payment Links → New → "Buy Button"
+             2. Copy the snippet, swap `buy-button-id` and `publishable-key`.
+             ───────────────────────────────────────────────────────────── -->
+        <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+        <stripe-buy-button
+          buy-button-id="buy_btn_REPLACE_WITH_YOURS"
+          publishable-key="pk_live_REPLACE_WITH_YOURS">
+        </stripe-buy-button>
+
+        <!-- Graceful fallback while the Stripe button is being wired up.
+             Hidden the moment the <stripe-buy-button> custom element
+             actually upgrades and renders its iframe. -->
+        <a href="#" class="stripe-fallback" id="preorder-fallback" data-stripe-link="REPLACE_WITH_YOUR_PAYMENT_LINK">
+          Pre-order · $24
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <p class="small">Pre-orders close Friday · First batch roasts Monday · Ships within 7 days</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // If the Stripe Buy Button upgrades and renders, hide the fallback anchor.
+  (function () {
+    var b = document.querySelector('stripe-buy-button');
+    var f = document.getElementById('preorder-fallback');
+    if (!b || !f) return;
+    var observer = new MutationObserver(function () {
+      if (b.shadowRoot && b.shadowRoot.querySelector('iframe')) {
+        f.style.display = 'none';
+        observer.disconnect();
+      }
+    });
+    observer.observe(b, { childList: true, subtree: true });
+    // Also support a real Stripe Payment Link via the data attribute.
+    f.addEventListener('click', function (e) {
+      var link = f.getAttribute('data-stripe-link');
+      if (link && link.indexOf('http') === 0) {
+        window.location.href = link;
+      } else {
+        e.preventDefault();
+        alert('Pre-orders open soon. Drop a Stripe Payment Link URL or a Buy Button ID into index.html to enable checkout.');
+      }
+    });
+  })();
+</script>
+
+<footer>
+  <div class="wrap row">
+    <div class="made">Made for @georgy · 2026-05-12 · genie</div>
+    <div class="links"><a href="#features">Tasting notes</a>
+<a href="#deepdive">Spec sheet</a>
+<a href="#cta">Pre-order</a>
+<a href="mailto:hello@padthairoast.example">Email the roaster</a></div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(42,24,16,.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#f6b793;font:11px/1 Inter,sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999"><img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span></a>
+
+</body>
+</html>
